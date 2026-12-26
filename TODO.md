@@ -1,4 +1,4 @@
-- [ ] Add Bonus
+- [X] Add Bonus
 - [X] Add Upgrade
 - [X] Add Building
 - [X] Add Golden Cookies

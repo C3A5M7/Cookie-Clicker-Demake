@@ -16,7 +16,7 @@ Cookie_y = 44
 Cursor_x = 80
 Cursor_y = 60
 
-milk_state = 0
+milk_state = 0 #0 to 16
 milk_Level = 120 #-1y per 1000 cookies max at 16000 cookies (the level is not lowered if you get less cookies after)
 
 clicked = False
@@ -63,7 +63,7 @@ Golden_cookie_effect_time=0 #77 sec
 
 Golden_cookie_type = 0 # 1 = X7 2 = X777 for click 3 = Total Cps * 900 secs for 4 = Building nb * CPS
 
-
+#Setting in setting menu
 Music = 1
 Sound_effect=1
 Dev_mode=0
@@ -164,6 +164,8 @@ Upgrade_menu=0
 Setting_menu=0
 Scroll_wheel=0
 last_scroll=0
+
+
 
 Clicker_Save = [Clicker,Clicker_price,Clicker_CPS,Clicker_mult,Nb_Clicker_UP,Clicker_price_UP]
 Grandma_Save = [Grandma,Grandma_price,Grandma_CPS,Grandma_mult,Nb_Grandma_UP,Grandma_price_UP]
@@ -689,6 +691,8 @@ def update():
                 Sound_effect = 0
             elif Sound_effect == 0:
                 Sound_effect = 1
+
+            
             
 
     if Golden_cookie_effect_time > 0 and Golden_cookie_type==1 :
@@ -728,7 +732,7 @@ def update():
 
 
 
-    print(last_scroll)
+    #print(last_scroll)
     #print(milk_Level)
     #print((Cursor_x+6,Cursor_y))
     #print((Golden_cookie_X,Golden_cookie_Y))
