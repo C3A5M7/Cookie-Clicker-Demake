@@ -4,7 +4,7 @@ from time import *
 import json
 from pathlib import Path
 
-pyxel.init(160, 120, "Incremental", 60) # setup window
+pyxel.init(160, 120, "Incremental", fps=60) # setup window
 pyxel.load("Sprite.pyxres")
 
 SAVE_DIR = Path(pyxel.user_data_dir("C3A5M7", "Incremental"))
@@ -165,6 +165,7 @@ Setting_menu=0
 Scroll_wheel=0
 last_scroll=0
 
+tutorial = 1
 
 
 Clicker_Save = [Clicker,Clicker_price,Clicker_CPS,Clicker_mult,Nb_Clicker_UP,Clicker_price_UP]
@@ -271,7 +272,7 @@ def update():
     global Nb_Clicker_UP, Nb_Grandma_UP, Nb_Farm_UP, Nb_Mine_UP, Nb_Factory_UP, Nb_Bank_UP, Nb_Temple_UP, Nb_Wizard_UP, Nb_Shipement_UP
     global On_save, On_load, Save, Clicker_Save, Grandma_Save, Farm_Save, Mine_Save, Factory_Save, Bank_Save, Temple_Save, Wizard_tower_Save, Shipement_Save
     global Clicker_CPS, Grandma_CPS, Farm_CPS, Mine_CPS, Factory_CPS, Bank_CPS, Temple_CPS, Wizard_tower_CPS, Shipement_CPS
-    global Golden_cookie_building,Scroll_wheel,last_scroll
+    global Golden_cookie_building,Scroll_wheel,last_scroll, tutorial
     FrameCount += 1
 
     if FrameCount > 60:
@@ -295,6 +296,8 @@ def update():
 
     if Clicker > 0:
         Cookie_per_clic=Clicker
+
+    
 
     if Mouse_mode == 1:
         Cursor_x = pyxel.mouse_x - 6
@@ -478,7 +481,7 @@ def update():
 
 
 
-    if pyxel.btnp(pyxel.KEY_C) and Mouse_mode == 0 or pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT) and Mouse_mode == 1 :
+    if pyxel.btnp(pyxel.KEY_C) and Mouse_mode == 0 or pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT) and Mouse_mode == 1 and tutorial == 0:
         Cursor_click = 1
         Cursor_last = 6
         if Sound_effect == 1:
@@ -725,7 +728,8 @@ def update():
 
 
     
-
+    if tutorial == 1 and pyxel.btnp(pyxel.KEY_C) or pyxel.btnp(pyxel.MOUSE_BUTTON_LEFT):
+            tutorial = 0 
 
     
 
@@ -1192,7 +1196,11 @@ def draw():
         pyxel.blt(48, 96, 0, 48, 192, 16, 16, 12)
                     
 
+    if tutorial == 1:
+        pyxel.rect(0,0,500,500,0)
+        pyxel.bltm(0,0,0,0,512,160,120)
 
+    
 
     if Cursor_click == 1 or Cursor_last > 0:
         pyxel.blt(Cursor_x, Cursor_y, 0, 32, 144, 16, 16, 7)
