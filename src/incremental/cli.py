@@ -1194,11 +1194,46 @@ def draw():
 
     if Setting_menu == 1 and Upgrade_menu == 0 and On_load == 1:
         pyxel.blt(48, 96, 0, 48, 192, 16, 16, 12)
-                    
+
+
+
+    if On_Upgrade_arrow == 1 and Upgrade_menu == 0:
+        pyxel.rect(Cursor_x-11,Cursor_y-7,29,8,0)
+        pyxel.text(Cursor_x-10,Cursor_y-6,"Upgrade",7) 
+    elif On_Upgrade_arrow == 1 and Upgrade_menu == 2:
+        pyxel.rect(Cursor_x-5,Cursor_y-7,17,8,0)
+        pyxel.text(Cursor_x-4,Cursor_y-6,"Menu",7) 
+
+
+
+    if On_Upgrade_bag == 1 and Upgrade_menu == 0:
+        pyxel.rect(Cursor_x-20,Cursor_y-7,37,8,0)
+        pyxel.text(Cursor_x-19,Cursor_y-6,"Buildings",7) 
+    elif On_Upgrade_bag == 2 and Upgrade_menu == 1:
+        pyxel.rect(Cursor_x-5,Cursor_y-7,17,8,0)
+        pyxel.text(Cursor_x-4,Cursor_y-6,"Menu",7) 
+
+    if On_settings == 1 and Setting_menu == 0:
+        pyxel.rect(Cursor_x+18,Cursor_y+5,33,8,0)
+        pyxel.text(Cursor_x+19,Cursor_y+6,"Settings",7) 
+    elif On_settings == 1 and Setting_menu == 1:
+        pyxel.rect(Cursor_x+18,Cursor_y+5,17,8,0)
+        pyxel.text(Cursor_x+19,Cursor_y+6,"Menu",7) 
+
+    print(On_settings,Setting_menu)
 
     if tutorial == 1:
         pyxel.rect(0,0,500,500,0)
         pyxel.bltm(0,0,0,0,512,160,120)
+        pyxel.text(18,20,"This is a Cookie Clicker Demake",7) 
+        pyxel.text(18,30,"in Python made with Pyxel",7) 
+
+        pyxel.text(18,60," ______________________________ ",8) 
+        pyxel.text(18,70,"This game was not made by Orteil ",8) 
+        pyxel.text(18,77," ______________________________ ",8) 
+
+        pyxel.text(80,110,"Click to continue",11) 
+
 
     
 
