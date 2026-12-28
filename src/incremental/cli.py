@@ -66,6 +66,7 @@ Golden_cookie_type = 0 # 1 = X7 2 = X777 for click 3 = Total Cps * 900 secs for 
 #Setting in setting menu
 Music = 1
 Sound_effect=1
+ToolTips=1
 Dev_mode=0
 On_setting_1=0
 On_setting_2=0
@@ -166,6 +167,11 @@ Scroll_wheel=0
 last_scroll=0
 
 tutorial = 1
+
+Pop_up_timer = 20 #frame of the timer
+T_pressed = 0
+M_pressed = 0
+S_pressed = 0
 
 
 Clicker_Save = [Clicker,Clicker_price,Clicker_CPS,Clicker_mult,Nb_Clicker_UP,Clicker_price_UP]
@@ -272,7 +278,7 @@ def update():
     global Nb_Clicker_UP, Nb_Grandma_UP, Nb_Farm_UP, Nb_Mine_UP, Nb_Factory_UP, Nb_Bank_UP, Nb_Temple_UP, Nb_Wizard_UP, Nb_Shipement_UP
     global On_save, On_load, Save, Clicker_Save, Grandma_Save, Farm_Save, Mine_Save, Factory_Save, Bank_Save, Temple_Save, Wizard_tower_Save, Shipement_Save
     global Clicker_CPS, Grandma_CPS, Farm_CPS, Mine_CPS, Factory_CPS, Bank_CPS, Temple_CPS, Wizard_tower_CPS, Shipement_CPS
-    global Golden_cookie_building,Scroll_wheel,last_scroll, tutorial
+    global Golden_cookie_building,Scroll_wheel,last_scroll, tutorial, ToolTips, Pop_up_timer
     FrameCount += 1
 
     if FrameCount > 60:
@@ -327,10 +333,18 @@ def update():
             Upgrade_menu = 0
 
     if pyxel.btnp(pyxel.KEY_M):
+        Pop_up_timer = 40
         if Mouse_mode == 0:
             Mouse_mode = 1
         elif Mouse_mode == 1:
             Mouse_mode = 0
+
+    if pyxel.btnp(pyxel.KEY_T):
+        Pop_up_timer = 40
+        if ToolTips == 1:
+            ToolTips = 0
+        elif ToolTips == 0:
+            ToolTips = 1
 
     if Upgrade_menu == 0:
         if Cursor_x+6 > 0 and Cursor_x+6 < 16 and Cursor_y > 0 and Cursor_y < 16:
@@ -363,6 +377,7 @@ def update():
         Upgrade_menu = 0
 
     if pyxel.btnp(pyxel.KEY_S):
+        Pop_up_timer = 40
         if Scroll_wheel == 1:
             Scroll_wheel=0
         elif Scroll_wheel == 0:
@@ -734,9 +749,12 @@ def update():
     
 
 
+    Pop_up_timer -= 1
 
+    if Pop_up_timer < -10 :
+        Pop_up_timer = -10
 
-    #print(last_scroll)
+    print(Pop_up_timer)
     #print(milk_Level)
     #print((Cursor_x+6,Cursor_y))
     #print((Golden_cookie_X,Golden_cookie_Y))
@@ -746,6 +764,7 @@ def update():
     
 
 def draw():
+    global T_pressed, M_pressed, S_pressed
     pyxel.cls(0)
     if Setting_menu == 1:
         pyxel.bltm(0,0,0,0,256,160,120)
@@ -1195,32 +1214,30 @@ def draw():
     if Setting_menu == 1 and Upgrade_menu == 0 and On_load == 1:
         pyxel.blt(48, 96, 0, 48, 192, 16, 16, 12)
 
+    if ToolTips == 1:
+        if On_Upgrade_arrow == 1 and Upgrade_menu == 0:
+            pyxel.rect(Cursor_x-11,Cursor_y-7,29,8,0)
+            pyxel.text(Cursor_x-10,Cursor_y-6,"Upgrade",7) 
+        elif On_Upgrade_arrow == 1 and Upgrade_menu == 2:
+            pyxel.rect(Cursor_x-5,Cursor_y-7,17,8,0)
+            pyxel.text(Cursor_x-4,Cursor_y-6,"Menu",7) 
 
 
-    if On_Upgrade_arrow == 1 and Upgrade_menu == 0:
-        pyxel.rect(Cursor_x-11,Cursor_y-7,29,8,0)
-        pyxel.text(Cursor_x-10,Cursor_y-6,"Upgrade",7) 
-    elif On_Upgrade_arrow == 1 and Upgrade_menu == 2:
-        pyxel.rect(Cursor_x-5,Cursor_y-7,17,8,0)
-        pyxel.text(Cursor_x-4,Cursor_y-6,"Menu",7) 
 
+        if On_Upgrade_bag == 1 and Upgrade_menu == 0:
+            pyxel.rect(Cursor_x-20,Cursor_y-7,37,8,0)
+            pyxel.text(Cursor_x-19,Cursor_y-6,"Buildings",7) 
+        elif On_Upgrade_bag == 2 and Upgrade_menu == 1:
+            pyxel.rect(Cursor_x-5,Cursor_y-7,17,8,0)
+            pyxel.text(Cursor_x-4,Cursor_y-6,"Menu",7) 
 
+        if On_settings == 1 and Setting_menu == 0:
+            pyxel.rect(Cursor_x+18,Cursor_y+5,33,8,0)
+            pyxel.text(Cursor_x+19,Cursor_y+6,"Settings",7) 
+        elif On_settings == 1 and Setting_menu == 1:
+            pyxel.rect(Cursor_x+18,Cursor_y+5,17,8,0)
+            pyxel.text(Cursor_x+19,Cursor_y+6,"Menu",7) 
 
-    if On_Upgrade_bag == 1 and Upgrade_menu == 0:
-        pyxel.rect(Cursor_x-20,Cursor_y-7,37,8,0)
-        pyxel.text(Cursor_x-19,Cursor_y-6,"Buildings",7) 
-    elif On_Upgrade_bag == 2 and Upgrade_menu == 1:
-        pyxel.rect(Cursor_x-5,Cursor_y-7,17,8,0)
-        pyxel.text(Cursor_x-4,Cursor_y-6,"Menu",7) 
-
-    if On_settings == 1 and Setting_menu == 0:
-        pyxel.rect(Cursor_x+18,Cursor_y+5,33,8,0)
-        pyxel.text(Cursor_x+19,Cursor_y+6,"Settings",7) 
-    elif On_settings == 1 and Setting_menu == 1:
-        pyxel.rect(Cursor_x+18,Cursor_y+5,17,8,0)
-        pyxel.text(Cursor_x+19,Cursor_y+6,"Menu",7) 
-
-    print(On_settings,Setting_menu)
 
     if tutorial == 1:
         pyxel.rect(0,0,500,500,0)
@@ -1245,9 +1262,52 @@ def draw():
         pyxel.blt(Cursor_x, Cursor_y, 0, 32, 144, 16, 16, 7)
         pyxel.blt(Cursor_x, Cursor_y, 0, 32, 0, 16, 16, 0)
 
+    if pyxel.btnp(pyxel.KEY_S) == 1:
+        S_pressed = 1
+        M_pressed = 0
+        T_pressed = 0
+    elif pyxel.btnp(pyxel.KEY_M) == 1:
+        M_pressed = 1
+        S_pressed = 0
+        T_pressed = 0
+    elif pyxel.btnp(pyxel.KEY_T) == 1:
+        T_pressed = 1
+        S_pressed = 0
+        M_pressed = 0
     
 
+
+
+    if Mouse_mode == 1 and M_pressed == 1:
+           if Pop_up_timer > 1 :
+               pyxel.rect(59,59,53,8,0)
+               pyxel.text(60,60,"Mouse Mode On",7) 
+
+    if Mouse_mode == 0 and M_pressed == 1:
+        if Pop_up_timer > 1 :
+            pyxel.rect(59,59,57,8,0)
+            pyxel.text(60,60,"Mouse Mode Off",7) 
+
+    if Scroll_wheel == 1 and S_pressed == 1:
+        if Pop_up_timer > 1 :
+            pyxel.rect(59,59,57,8,0)
+            pyxel.text(60,60,"Secret Mode On",7) 
     
+
+    if Scroll_wheel == 0 and S_pressed == 1:
+        if Pop_up_timer > 1 :
+            pyxel.rect(59,59,61,8,0)
+            pyxel.text(60,60,"Secret Mode Off",7) 
+    
+    if ToolTips == 1 and T_pressed == 1:
+       if Pop_up_timer > 1 :
+           pyxel.rect(59,59,45,8,0)
+           pyxel.text(60,60,"ToolTips On",7) 
+
+    if ToolTips == 0 and T_pressed == 1:
+       if Pop_up_timer > 1 :
+          pyxel.rect(59,59,49,8,0)
+          pyxel.text(60,60,"ToolTips Off",7) 
 
     
 

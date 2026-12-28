@@ -8,3 +8,4 @@
 - [X] Fix text in the Upgrade Menu
 - [X] Make Building give cookies
 - [X] Make different level of upgrade x2 to x10
+- [ ] Exit Button
