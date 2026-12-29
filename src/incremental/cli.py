@@ -333,14 +333,14 @@ def update():
             Upgrade_menu = 0
 
     if pyxel.btnp(pyxel.KEY_M):
-        Pop_up_timer = 40
+        Pop_up_timer = 60
         if Mouse_mode == 0:
             Mouse_mode = 1
         elif Mouse_mode == 1:
             Mouse_mode = 0
 
     if pyxel.btnp(pyxel.KEY_T):
-        Pop_up_timer = 40
+        Pop_up_timer = 60
         if ToolTips == 1:
             ToolTips = 0
         elif ToolTips == 0:
@@ -377,7 +377,7 @@ def update():
         Upgrade_menu = 0
 
     if pyxel.btnp(pyxel.KEY_S):
-        Pop_up_timer = 40
+        Pop_up_timer = 60
         if Scroll_wheel == 1:
             Scroll_wheel=0
         elif Scroll_wheel == 0:
@@ -1263,9 +1263,9 @@ def draw():
         pyxel.blt(Cursor_x, Cursor_y, 0, 32, 0, 16, 16, 0)
 
 
-    if Pop_up_timer > 1:
-            pyxel.dither((Pop_up_timer*-1+80)/40-1)
-            print((Pop_up_timer*-1+80)/40)
+    if Pop_up_timer > 1 and Pop_up_timer < 40:
+            pyxel.dither(Pop_up_timer/40)
+
 
 
     if pyxel.btnp(pyxel.KEY_S) == 1:
@@ -1285,33 +1285,33 @@ def draw():
 
 
     if Mouse_mode == 1 and M_pressed == 1:
-           if Pop_up_timer > -20 :
+           if Pop_up_timer > 1 :
                pyxel.rect(59,59,53,8,0)
                pyxel.text(60,60,"Mouse Mode On",7) 
 
     if Mouse_mode == 0 and M_pressed == 1:
-        if Pop_up_timer > -20 :
+        if Pop_up_timer > 1 :
             pyxel.rect(59,59,57,8,0)
             pyxel.text(60,60,"Mouse Mode Off",7) 
 
     if Scroll_wheel == 1 and S_pressed == 1:
-        if Pop_up_timer > -20 :
+        if Pop_up_timer > 1 :
             pyxel.rect(59,59,57,8,0)
             pyxel.text(60,60,"Secret Mode On",7) 
     
 
     if Scroll_wheel == 0 and S_pressed == 1:
-        if Pop_up_timer > -20 :
+        if Pop_up_timer > 1 :
             pyxel.rect(59,59,61,8,0)
             pyxel.text(60,60,"Secret Mode Off",7) 
     
     if ToolTips == 1 and T_pressed == 1:
-       if Pop_up_timer > -20 :
+       if Pop_up_timer > 1 :
            pyxel.rect(59,59,45,8,0)
            pyxel.text(60,60,"ToolTips On",7) 
 
     if ToolTips == 0 and T_pressed == 1:
-       if Pop_up_timer > -20 :
+       if Pop_up_timer > 1 :
           pyxel.rect(59,59,49,8,0)
           pyxel.text(60,60,"ToolTips Off",7) 
     
