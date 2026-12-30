@@ -1,6 +1,6 @@
 <p align="center">
     <img src="assets/Logo.png" height="128px" />
-    <h1 align="center">Cookie Cliker demake in Py</h1>
+    <h1 align="center">Cookie Clicker demake in Py</h1>
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
     <img src="https://img.shields.io/badge/License-MIT-green.svg?style=flat&logo=open-source-initiative&logoColor=white" />
     <img src="https://hackatime.hackclub.com/api/v1/badge/U0BJM7Z8MRT/incremental" />
     <br />
-    A Cookie clicker demake in py with pyxel
+    A Cookie clicker demake in python with pyxel
 </p>
 
 
