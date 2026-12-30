@@ -305,7 +305,6 @@ def update():
     if Clicker > 0:
         Cookie_per_clic=Clicker
 
-    
 
     if Mouse_mode == 1:
         Cursor_x = pyxel.mouse_x - 6
@@ -1179,7 +1178,7 @@ def draw():
 
     if Setting_menu == 1 and Upgrade_menu == 0:
 
-        pyxel.text(50,37,"Music",7) 
+        pyxel.text(50,37,"Nothing",7) 
         pyxel.text(50,77,"Sound Effect",7) 
 
 
