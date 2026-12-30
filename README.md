@@ -1,4 +1,4 @@
-# Incremental
+# Cookie Clicker Demake
 
 this use pyxel
 
