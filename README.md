@@ -22,6 +22,8 @@ Shop for Buildings and Upgrades
 
 Settings 
 
+Mouse and Keyboard controls
+
 Save and Load
 
 Stats
@@ -52,6 +54,9 @@ and you can use the scroll wheel as click if you press ' S ' (not recommended)
 ### Tips
 
 Buy cursors at the start they give you better click power and buy upgrades
+
+Golden Cookies spawn every 5 minutes
+
 
 ## AI use
 
