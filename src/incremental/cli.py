@@ -1246,6 +1246,10 @@ def draw():
             pyxel.rect(Cursor_x+18,Cursor_y+5,17,8,0)
             pyxel.text(Cursor_x+19,Cursor_y+6,"Menu",7) 
 
+        if On_shutdown == 1 and Setting_menu == 0:
+            pyxel.rect(Cursor_x+18,Cursor_y+5,33,8,0)
+            pyxel.text(Cursor_x+19,Cursor_y+6,"Shutdown",7) 
+
 
     if tutorial == 1:
         pyxel.rect(0,0,500,500,0)
