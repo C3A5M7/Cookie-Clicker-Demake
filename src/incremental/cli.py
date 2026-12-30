@@ -173,6 +173,8 @@ T_pressed = 0
 M_pressed = 0
 S_pressed = 0
 
+On_shutdown = 0
+
 
 Clicker_Save = [Clicker,Clicker_price,Clicker_CPS,Clicker_mult,Nb_Clicker_UP,Clicker_price_UP]
 Grandma_Save = [Grandma,Grandma_price,Grandma_CPS,Grandma_mult,Nb_Grandma_UP,Grandma_price_UP]
@@ -278,7 +280,7 @@ def update():
     global Nb_Clicker_UP, Nb_Grandma_UP, Nb_Farm_UP, Nb_Mine_UP, Nb_Factory_UP, Nb_Bank_UP, Nb_Temple_UP, Nb_Wizard_UP, Nb_Shipement_UP
     global On_save, On_load, Save, Clicker_Save, Grandma_Save, Farm_Save, Mine_Save, Factory_Save, Bank_Save, Temple_Save, Wizard_tower_Save, Shipement_Save
     global Clicker_CPS, Grandma_CPS, Farm_CPS, Mine_CPS, Factory_CPS, Bank_CPS, Temple_CPS, Wizard_tower_CPS, Shipement_CPS
-    global Golden_cookie_building,Scroll_wheel,last_scroll, tutorial, ToolTips, Pop_up_timer
+    global Golden_cookie_building,Scroll_wheel,last_scroll, tutorial, ToolTips, Pop_up_timer, On_shutdown
     FrameCount += 1
 
     if FrameCount > 60:
@@ -351,6 +353,11 @@ def update():
             On_settings = 1
         else:
             On_settings = 0
+
+        if Cursor_x+6 > 0 and Cursor_x+6 < 16 and Cursor_y > 100 and Cursor_y < 120:
+            On_shutdown = 1
+        else:
+            On_shutdown = 0
     if Upgrade_menu == 0:
         if Cursor_x+6 > 143 and Cursor_x+6 < 160 and Cursor_y > 100 and Cursor_y < 120:
             On_Upgrade_bag = 1
@@ -747,15 +754,16 @@ def update():
             tutorial = 0 
 
     
-
+    if On_shutdown == 1 and Cursor_click == 1:
+        pyxel.quit()
 
     Pop_up_timer -= 1
 
     if Pop_up_timer < -30 :
         Pop_up_timer = -30
 
-    print(Pop_up_timer)
-    #print(milk_Level)
+    #print(On_shutdown)
+    #print(Cursor_click)
     #print((Cursor_x+6,Cursor_y))
     #print((Golden_cookie_X,Golden_cookie_Y))
     #print(Upgrade_menu)
@@ -1251,6 +1259,8 @@ def draw():
 
         pyxel.text(80,110,"Click to continue",11) 
 
+    if On_shutdown == 1:
+        pyxel.blt(0, 104, 0, 48, 208, 16, 16, 0)  
 
     
 
